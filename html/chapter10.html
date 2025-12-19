@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 10 章：构建你自己的数据集与 Benchmark</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">音频理解与生成模型 Benchmark 与训练数据集中文教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：全景导论——音频理解 vs 音频生成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：通用方法论——数据集与评测的工程化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：语音类训练数据集（ASR/说话人/视听语音）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：非语音与环境音数据集（声事件/声学场景/音乐与人声）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：音频描述与音频问答 (Captioning / AQA / 指令数据)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：情感、对话与社会信号 (SER / 多模态对话)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：音频理解 Benchmark 实操与深度评测</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：音频生成与 TTS Benchmark / 评测集</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：训练策略与配方（从预训练到对齐）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：构建你自己的数据集与 Benchmark</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：附录——速查表、模板与资源 (Reference & Resources)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="10-benchmark">第 10 章：构建你自己的数据集与 Benchmark</h1>
+<h2 id="101">10.1 开篇导读：数据决定天花板</h2>
+<p>在 AI 领域有一句名言：“Data is the new oil, but unrefined oil is useless.”（数据是新时代的石油，但未经提炼的石油毫无价值）。</p>
+<p>在前面的章节中，我们探讨了如何使用 AVSpeech、AISHELL 等成熟数据集。但在实际的科研或业务落地中（例如：识别特定工厂的机器异响、构建某种方言的 TTS、或者医疗听诊音分类），你往往会发现<strong>不存在现成的数据集</strong>。</p>
+<p>构建一个高质量的数据集或 Benchmark，其学术贡献和工程价值往往高于提出一个新的网络结构。一个设计精良的 Benchmark（如 ImageNet 之于 CV，LibriSpeech 之于 ASR）能够定义一个领域数年的发展方向。</p>
+<p><strong>本章核心目标</strong>：</p>
+<ol>
+<li><strong>工程化闭环</strong>：掌握从需求定义、采集、清洗、标注到发布的完整流水线。</li>
+<li><strong>Benchmark 设计哲学</strong>：如何设计“防泄漏”、“难易分层”且“具备区分度”的评测协议。</li>
+<li><strong>质量控制（QC）</strong>：学习如何量化数据质量，通过统计学方法保证标注的一致性。</li>
+</ol>
+<hr />
+<h2 id="102-specification">10.2 阶段一：需求定义与规格设计 (Specification)</h2>
+<p>在录制或下载第一条音频之前，必须完成“数据规格书”的定义。盲目采集是最大的资源浪费。</p>
+<h3 id="1">1. 任务边界与输入/输出</h3>
+<ul>
+<li><strong>Input</strong>:</li>
+<li><strong>采样率 (Sample Rate)</strong>：语音通常 16kHz；音乐/音效通常 44.1kHz 或 48kHz。</li>
+<li><strong>通道数 (Channels)</strong>：单声道（Mono）适合大多数语义任务；双声道/多声道（Stereo/Binaural）用于空间音频或声源定位。</li>
+<li>
+<p><strong>声学环境</strong>：是近场（Close-talk，无混响）还是远场（Far-field，强混响）？</p>
+</li>
+<li>
+<p><strong>Output</strong>:</p>
+</li>
+<li><strong>标签粒度</strong>：是“狗叫”即可，还是需要区分“哈士奇”vs“吉娃娃”？</li>
+<li><strong>时间粒度</strong>：是 Clip-level（整段分类），还是 Frame-level（如 SED 的起止时间）？</li>
+</ul>
+<h3 id="2-sizing">2. 规模估算 (Sizing)</h3>
+<p>你需要多少数据？</p>
+<ul>
+<li><strong>Rule of Thumb (训练集)</strong>：</li>
+<li><strong>简单分类</strong>（10类以内）：每类至少 100-500 个样本。</li>
+<li><strong>ASR 微调</strong>：至少 10-50 小时特定领域数据。</li>
+<li><strong>ASR 从头训练</strong>：至少 1000+ 小时。</li>
+<li>
+<p><strong>TTS 微调</strong>：高质量单人数据 1-5 小时。</p>
+</li>
+<li>
+<p><strong>Rule of Thumb (评测集)</strong>：</p>
+</li>
+<li>评测集必须足够大以具有统计显著性。对于分类任务，每类至少保留 50-100 个样本用于测试。</li>
+</ul>
+<hr />
+<h2 id="103-acquisition">10.3 阶段二：数据获取 (Acquisition)</h2>
+<p>数据来源通常有三种路径，成本与质量成反比。</p>
+<p>| 路径 | 描述 | 典型工具/方法 | 优缺点 |</p>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>描述</th>
+<th>典型工具/方法</th>
+<th>优缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>实地采集 (Recording)</strong></td>
+<td>组织人员在特定环境下录制</td>
+<td>录音棚、手机阵列、专业麦克风</td>
+<td><strong>优</strong>：质量最高，版权最清晰，分布完全可控。<br></td>
+</tr>
+</tbody>
+</table>
+<p><br><strong>缺</strong>：极其昂贵，耗时，难以规模化。 |
+| <strong>网络爬取 (Scraping)</strong> | 从 YouTube, Podcast, 社交媒体获取 | <code>yt-dlp</code>, 爬虫脚本 | <strong>优</strong>：规模无限，覆盖真实场景。<br></p>
+<p><br><strong>缺</strong>：版权风险（Copyright），噪声极大，需清洗 PII。 |
+| <strong>合成与仿真 (Simulation)</strong> | 使用 RIR 混响、TTS、AudioGen 生成 | Pyroomacoustics, MusicGen, 噪声叠加 | <strong>优</strong>：零成本，自动生成标注（Ground Truth）。<br></p>
+<p><br><strong>缺</strong>：存在 Sim-to-Real Gap，模型可能过拟合仿真特征。 |</p>
+<blockquote>
+<p><strong>Gotcha</strong>: <strong>采样率陷阱</strong>
+网络爬取的音频即使显示为 44.1kHz，可能原始上传时是 8kHz 的电话录音，只是被升采样了。通过<strong>频谱图（Spectrogram）</strong>检查高频部分是否存在“截止线”是必要的步骤。</p>
+</blockquote>
+<hr />
+<h2 id="104-preprocessing-cleaning">10.4 阶段三：预处理与清洗 (Preprocessing &amp; Cleaning)</h2>
+<p>原始数据是“脏”的，直接送入标注会浪费人力，送入模型会产生幻觉。</p>
+<h3 id="1-technical-cleaning">1. 技术清洗 (Technical Cleaning)</h3>
+<ul>
+<li><strong>去重 (De-duplication)</strong>：</li>
+<li><strong>精确去重</strong>：计算 MD5/SHA256 哈希值。</li>
+<li>
+<p><strong>内容去重</strong>：使用音频指纹（Audio Fingerprinting）或计算 Embeddings 余弦相似度，去除“重编码”但内容相同的音频。</p>
+</li>
+<li>
+<p><strong>异常检测</strong>：剔除 0kb 文件、无法解码的文件、剪切失真（Clipping）过多的文件。</p>
+</li>
+<li><strong>VAD (Voice Activity Detection)</strong>：如果是语音任务，切除首尾的静音段；如果是事件检测，切除过长的背景噪音。</li>
+</ul>
+<h3 id="2-compliance">2. 隐私与合规清洗 (Compliance)</h3>
+<ul>
+<li><strong>PII (Personal Identifiable Information)</strong>：检测并掩盖电话号码、地址、全名、身份证号的语音。</li>
+<li><strong>敏感内容</strong>：使用现成的分类器过滤仇恨言论、暴力、色情音频。</li>
+</ul>
+<h3 id="3-normalization">3. 数据整理 (Normalization)</h3>
+<ul>
+<li><strong>统一格式</strong>：建议统一转为 FLAC (无损压缩) 或 WAV PCM。</li>
+<li><strong>统一响度</strong>：使用 EBU R128 标准将所有音频归一化到 -23 LUFS，避免模型通过音量大小来作弊。</li>
+</ul>
+<hr />
+<h2 id="105-annotation-qc">10.5 阶段四：标注体系与质量控制 (Annotation &amp; QC)</h2>
+<p>这是决定数据集“智商”的关键步骤。</p>
+<h3 id="1_1">1. 标注工具选型</h3>
+<ul>
+<li><strong>Label Studio / Doccano</strong>：通用型，支持分类、ASR 转写、分段。</li>
+<li><strong>Audacity / Praat</strong>：适合极高精度的语音学分析或微调，但不适合大规模工程。</li>
+<li><strong>Custom UI</strong>：对于复杂的 AQA（问答）或 RLHF 排序任务，通常需要开发简单的 Web 界面。</li>
+</ul>
+<h3 id="2">2. 标注流程：双盲与仲裁</h3>
+<p>不要信任单个标注员的结果。标准流程如下：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[原始音频] --&gt; [标注员 A] --&gt; [结果 A]</span>
+<span class="w">          </span><span class="na">--&gt; [标注员 B] --&gt; [结果 B]</span>
+<span class="w">                                </span><span class="na">|</span>
+<span class="w">                   </span><span class="na">(比较 A 与 B)</span>
+<span class="w">                  </span><span class="na">/             \</span>
+<span class="w">        </span><span class="k">[一致? Yes]             [一致? No]</span>
+<span class="w">             </span><span class="na">|                      |</span>
+<span class="w">        </span><span class="k">[存入 Golden]          [专家 C 仲裁] --&gt; [最终结果]</span>
+</code></pre></div>
+
+<h3 id="3-iaa-inter-annotator-agreement">3. 一致性度量 (IAA - Inter-Annotator Agreement)</h3>
+<p>如何用数学证明你的数据集标注质量高？</p>
+<ul>
+<li>
+<p><strong>Cohen's Kappa ()</strong>：用于二分类或类别分类。</p>
+</li>
+<li>
+<p>: 观测到的一致率。</p>
+</li>
+<li>: 随机猜测的一致率。</li>
+<li>
+<p><strong>标准</strong>：&gt;0.8 为优秀，0.6-0.8 为良好，&lt;0.6 说明任务定义不清。</p>
+</li>
+<li>
+<p><strong>WER (Word Error Rate)</strong>：用于 ASR 转写的一致性校验。</p>
+</li>
+<li><strong>IoU (Intersection over Union)</strong>：用于时间戳检测（SED）的一致性。</li>
+</ul>
+<hr />
+<h2 id="106-benchmark-benchmark-design">10.6 阶段五：评测集与 Benchmark 设计 (Benchmark Design)</h2>
+<p>训练集可以是杂乱的，但 <strong>Benchmark（评测集）必须是神圣的</strong>。</p>
+<h3 id="1-anti-leakage-protocols">1. 防泄漏协议 (Anti-Leakage Protocols)</h3>
+<p>这是构建 Benchmark 最容易翻车的地方。必须切断 Train 和 Test 之间的“捷径”。</p>
+<ul>
+<li><strong>Speaker Split (按说话人划分)</strong>：</li>
+<li><em>做法</em>：Speaker ID {001~080} 进训练集，{081~090} 进测试集。</li>
+<li>
+<p><em>目的</em>：测试模型是否学会了语音内容/情感，而不是记住了“老王的声音”。</p>
+</li>
+<li>
+<p><strong>Session/Recording Split (按录音会话划分)</strong>：</p>
+</li>
+<li><em>做法</em>：长录音 A 切出来的片段全部进训练集，长录音 B 切出来的全部进测试集。</li>
+<li>
+<p><em>目的</em>：防止背景噪声（如特定的空调声）泄漏标签信息。</p>
+</li>
+<li>
+<p><strong>Temporal Split (按时间划分)</strong>：</p>
+</li>
+<li><em>做法</em>：2023年之前的数据训练，2023年之后的数据测试。</li>
+<li><em>目的</em>：模拟真实部署场景，测试对新概念/新词汇的适应性。</li>
+</ul>
+<h3 id="2-stratification">2. 难度分层 (Stratification)</h3>
+<p>一个好的 Benchmark 应该能区分“菜鸟模型”和“SOTA 模型”。</p>
+<ul>
+<li><strong>Clean / Easy</strong>：录音棚环境，标准发音。</li>
+<li><strong>Noisy / Hard</strong>：低信噪比，有混响，背景有人声干扰。</li>
+<li><strong>OOD (Out-of-Distribution)</strong>：完全未见过的口音、非常罕见的录音设备。</li>
+</ul>
+<h3 id="3-data-card-datasheet">3. 数据卡 (Data Card / Datasheet)</h3>
+<p>发布 Benchmark 时，必须附带详细文档（README/Data Card），包含：</p>
+<ul>
+<li><strong>Curation Rationale</strong>：为什么要建这个集？</li>
+<li><strong>Source Data</strong>：数据来自哪？是否有版权风险？</li>
+<li><strong>Language</strong>：语言分布（BCP-47 码）。</li>
+<li><strong>Splits</strong>：Train/Dev/Test 的统计信息（时长、条数）。</li>
+<li><strong>Known Limitations</strong>：已知偏差（如男性声音多于女性）。</li>
+</ul>
+<hr />
+<h2 id="107-gotchas">10.7 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-frankenstein-artifacts">1. "Frankenstein" Artifacts (拼接伪影)</h3>
+<ul>
+<li><strong>错误</strong>：为了造数据，简单粗暴地把人声波形和噪声波形相加。</li>
+<li><strong>问题</strong>：物理世界的声音混合是复杂的（卷积），不仅是加法。简单的相加忽略了房间脉冲响应（RIR）。</li>
+<li><strong>对策</strong>：使用 <code>pyroomacoustics</code> 等库进行基于 RIR 的卷积模拟，或者使用“重录法”（在真实房间播放干净语音并录制）。</li>
+</ul>
+<h3 id="2-the-silent-bias">2. The "Silent" Bias (静音偏置)</h3>
+<ul>
+<li><strong>错误</strong>：在 SED（声音事件检测）任务中，正样本都是有声音的，负样本全是纯静音。</li>
+<li><strong>问题</strong>：模型只需学会“能量检测”就能拿 100% 准确率，根本没学分类。</li>
+<li><strong>对策</strong>：负样本（Negative Class）应该是“非目标类别的其他声音”，而不是静音。</li>
+</ul>
+<h3 id="3-metric-hacking">3. Metric Hacking (指标作弊)</h3>
+<ul>
+<li><strong>错误</strong>：使用不恰当的指标。例如在极度不平衡数据（99% 是背景，1% 是枪声）上使用 Accuracy。模型只要永远预测“背景”，Accuracy 就是 99%。</li>
+<li><strong>对策</strong>：必须使用 F1-Score, mAP (mean Average Precision), AUC-ROC。</li>
+</ul>
+<hr />
+<h2 id="108">10.8 练习题</h2>
+<h3 id="_1">基础题</h3>
+<details>
+<summary><strong>习题 1：采样率与奈奎斯特频率</strong></summary>
+<p><strong>题目</strong>：你正在构建一个“鸟叫声分类”数据集。已知某些鸟类的叫声频率可达 22kHz。如果你将录音设备的采样率设置为 44.1kHz，这是否足够？如果设置为 16kHz 呢？为什么？</p>
+<p><strong>提示</strong>：回顾奈奎斯特-香农采样定理（Nyquist–Shannon sampling theorem）。。</p>
+<p><strong>参考答案</strong>：</p>
+<ul>
+<li><strong>44.1kHz</strong>：足够。奈奎斯特频率为 ，刚好可以覆盖 22kHz 的鸟叫声（虽然余量很小，建议 48kHz 更稳）。</li>
+<li><strong>16kHz</strong>：完全不够。16kHz 采样率只能还原 8kHz 以下的声音。22kHz 的高频信号会发生<strong>混叠（Aliasing）</strong>，变成低频噪音，彻底破坏数据特征。</li>
+</ul>
+</details>
+<details>
+<summary><strong>习题 2：数据划分逻辑</strong></summary>
+<p><strong>题目</strong>：你正在做一个“咳嗽声检测”Benchmark，用于医疗诊断。你从 50 个病人那里收集了 5000 条咳嗽音频。
+方案 A：把 5000 条音频随机洗牌（Shuffle），取 80% 训练，20% 测试。
+方案 B：把 50 个病人随机分成 40 人（训练组）和 10 人（测试组），取他们对应的音频。
+哪种方案是正确的？为什么方案 A 会导致结果虚高？</p>
+<p><strong>提示</strong>：思考“同一病人的咳嗽声特征”。</p>
+<p><strong>参考答案</strong>：</p>
+<ul>
+<li><strong>方案 B 是正确的</strong>。这叫 Subject-independent Split。</li>
+<li><strong>方案 A 的问题</strong>：如果在 Test 集中包含了 Train 集中已有的同一个病人的咳嗽声，模型可能会记住这个人的“声纹”或录音背景音（Leakage），而不是学习“病理性咳嗽”的特征。这会导致模型在实验室表现极好，去医院给新病人用时完全失效。</li>
+</ul>
+</details>
+<h3 id="_2">挑战题</h3>
+<details>
+<summary><strong>习题 3：IAA (Kappa) 计算</strong></summary>
+<p><strong>题目</strong>：计算两个标注员的 Cohen's Kappa。总样本 100 个。</p>
+<ul>
+<li>两人都标“Yes”：60 个</li>
+<li>两人都标“No”：30 个</li>
+<li>一人“Yes”一人“No”：10 个（即不一致的有 10 个）</li>
+</ul>
+<p>请计算  (Observed) 和  (Expected)，最后得出 。</p>
+<p><strong>提示</strong>：</p>
+<ol>
+<li>先算 。</li>
+<li>算标注员 A 标 Yes 的总概率 ，和标注员 B 标 Yes 的总概率 。</li>
+<li>。</li>
+</ol>
+<p><strong>参考答案</strong>：</p>
+<ol>
+<li><strong>观测一致性 </strong>: 。</li>
+<li>
+<p><strong>边缘概率</strong>:
+* A 标 Yes 的次数（假设不一致的 10 个里，A Yes B No 有 5 个，A No B Yes 有 5 个，这里为了简化假设各占一半，或者题目应给出混淆矩阵。<strong>严谨起见，假设 5 个 A Yes B No，5 个 A No B Yes</strong>）：
+* A Yes 总数 = 60 + 5 = 65; 
+* A No 总数 = 30 + 5 = 35; 
+* B Yes 总数 = 60 + 5 = 65; 
+* B No 总数 = 30 + 5 = 35; </p>
+</li>
+<li>
+<p><strong>随机一致性 </strong>:
+* </p>
+</li>
+<li>
+<p><strong>Kappa</strong>:
+* </p>
+</li>
+</ol>
+<ul>
+<li><strong>结论</strong>：0.78 表示一致性相当好（Substantial Agreement）。</li>
+</ul>
+</details>
+<details>
+<summary><strong>习题 4：Benchmark 设计（防作弊）</strong></summary>
+<p><strong>题目</strong>：你要设计一个评估 TTS（语音合成）模型“情感表达能力”的 Benchmark。
+单纯让用户听并打分（MOS）成本太高且不可复现。
+请设计一个<strong>客观指标（Objective Metric）或自动化流程</strong>，来评估合成语音的情感是否准确。要求该方法具有较好的可解释性。</p>
+<p><strong>提示</strong>：可以利用现有的 SER（语音情感识别）模型作为裁判。</p>
+<p><strong>参考答案</strong>：
+<strong>方案：SER-based Fréchet Distance (FD) 或 Accuracy</strong></p>
+<ol>
+<li><strong>准备数据</strong>：准备一组情感标签明确的文本（如：“（生气地）你怎么能这样做！”）。</li>
+<li><strong>生成</strong>：让待测 TTS 模型生成这些文本的音频。</li>
+<li><strong>裁判模型</strong>：使用一个在高质量情感数据集（如 ESD, IEMOCAP）上训练好的 SOTA 情感识别（SER）模型。</li>
+<li><strong>指标计算</strong>：
+* <strong>Emotion Accuracy</strong>：SER 模型将生成的音频分类为正确情感的准确率。准确率越高，说明生成的音频情感特征越明显。
+* <strong>FD (Fréchet Distance)</strong>：计算生成音频在 SER 模型倒数第二层（Embedding Layer）的分布，与真实情感音频分布之间的距离。距离越近，说明情感越自然。</li>
+</ol>
+</details>
+<details>
+<summary><strong>习题 5：数据清洗中的伦理陷阱</strong></summary>
+<p><strong>题目</strong>：在构建一个用于“安防监控”的异常声音检测（如玻璃破碎、尖叫）数据集时，你决定从电影音效库中购买数据，并混合一些 YouTube 上的真实监控视频音频。
+为了保护隐私，你对 YouTube 音频进行了<strong>变调（Pitch Shift）</strong>处理。
+这样做是否足够？为什么？还存在什么隐患？</p>
+<p><strong>提示</strong>：变调能否掩盖语义？声纹是否可逆？</p>
+<p><strong>参考答案</strong>：</p>
+<ul>
+<li><strong>不够</strong>。</li>
+<li><strong>隐患 1（可逆性）</strong>：简单的变调（Pitch Shift）往往是可逆的，尤其是如果攻击者知道你用的算法参数。即便不可逆，现代声纹识别模型在变调情况下仍可能识别出说话人身份。</li>
+<li><strong>隐患 2（语义残留）</strong>：变调不会改变语言内容。如果监控音频中有人在说信用卡号或家庭住址，变调后依然可以听懂。</li>
+<li><strong>隐患 3（数据分布偏差）</strong>：电影音效是“夸张化”的（Foley sounds），与真实监控录像中低码率、高压缩、单声道的音频特征差异巨大。混合使用可能导致模型在真实场景下 Recall 很低（漏报）。</li>
+<li><strong>建议</strong>：必须进行 ASR 转写检查（剔除包含 PII 的片段）或对人声频段进行不可逆的模糊化/替换处理。</li>
+</ul>
+</details>
+<hr />
+<h2 id="109-zero-hero">10.9 实战清单：从 Zero 到 Hero</h2>
+<p>最后，为了帮助你真正落地，这里提供一份 Checklist：</p>
+<ul>
+<li>[ ] <strong>Specs</strong>: 采样率、格式、时长、标签定义已写入文档。</li>
+<li>[ ] <strong>Legal</strong>: 所有数据来源的 License 已确认（CC-BY, CC0, etc.）。</li>
+<li>[ ] <strong>Split</strong>: 训练集和测试集的 Speaker/Session 无重叠。</li>
+<li>[ ] <strong>QC</strong>: 运行了重复文件检查和空文件检查。</li>
+<li>[ ] <strong>Metric</strong>: 确定了主要的评价指标（不是只看 Loss）。</li>
+<li>[ ] <strong>Baseline</strong>: 跑通了一个最简单的模型（如 Random Forest 或 ResNet-18），确立了最低分数线。</li>
+<li>[ ] <strong>Card</strong>: 编写了 Datasheet/Data Card 并随数据发布。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter9.html" class="nav-link prev">← 第 9 章：训练策略与配方（从预训练到对齐）</a><a href="chapter11.html" class="nav-link next">第 11 章：附录——速查表、模板与资源 (Reference & Resources) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

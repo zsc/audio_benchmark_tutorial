@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 11 章：附录——速查表、模板与资源 (Reference & Resources)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">音频理解与生成模型 Benchmark 与训练数据集中文教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章：全景导论——音频理解 vs 音频生成</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章：通用方法论——数据集与评测的工程化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章：语音类训练数据集（ASR/说话人/视听语音）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章：非语音与环境音数据集（声事件/声学场景/音乐与人声）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章：音频描述与音频问答 (Captioning / AQA / 指令数据)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章：情感、对话与社会信号 (SER / 多模态对话)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章：音频理解 Benchmark 实操与深度评测</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：音频生成与 TTS Benchmark / 评测集</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：训练策略与配方（从预训练到对齐）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章：构建你自己的数据集与 Benchmark</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章：附录——速查表、模板与资源 (Reference & Resources)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="11-reference-resources">第 11 章：附录——速查表、模板与资源 (Reference &amp; Resources)</h1>
+<blockquote>
+<p><strong>本章摘要</strong>：本章是全教程的工具箱。这里没有冗长的理论，只有拿来即用的表格、模板和规范。
+<strong>适用场景</strong>：写 Data Card、设计 Benchmark 协议、查阅指标定义、规范化工程目录。</p>
+</blockquote>
+<hr />
+<h2 id="111-the-master-dataset-cheatsheet">11.1 终极数据集速查表 (The Master Dataset Cheatsheet)</h2>
+<p>我们将数据集按<strong>细分领域</strong>和<strong>模态</strong>进行了分类。请根据你的任务需求查阅。</p>
+<h3 id="1111-asr-audio-visual">11.1.1 语音识别与多模态语音 (ASR &amp; Audio-Visual)</h3>
+<p>| 数据集 | 语种/口音 | 时长/规模 | 核心特点 | 适用任务 | 许可/访问 |</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>语种/口音</th>
+<th>时长/规模</th>
+<th>核心特点</th>
+<th>适用任务</th>
+<th>许可/访问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AISHELL-1/2/3</strong></td>
+<td>中文</td>
+<td>178h / 1k / 85h</td>
+<td>录音室环境，覆盖多口音/多方言</td>
+<td>中文 ASR 基线，方言适配</td>
+<td>Open / Commercial</td>
+</tr>
+<tr>
+<td><strong>WenetSpeech</strong></td>
+<td>中文</td>
+<td>10,000h+</td>
+<td>互联网来源，强/弱标签混合</td>
+<td>工业级中文 ASR，鲁棒性训练</td>
+<td>Open</td>
+</tr>
+<tr>
+<td><strong>LibriSpeech</strong></td>
+<td>英文</td>
+<td>960h</td>
+<td>有声书，清晰度高，无噪声</td>
+<td>英文 ASR 学术界标准跑分</td>
+<td>CC-BY</td>
+</tr>
+<tr>
+<td><strong>GigaSpeech</strong></td>
+<td>英文</td>
+<td>10,000h+</td>
+<td>播客/YouTube，多领域，带标点</td>
+<td>复杂场景英文 ASR</td>
+<td>Open</td>
+</tr>
+<tr>
+<td><strong>AVSpeech</strong></td>
+<td>多语</td>
+<td>4700h</td>
+<td>仅视频链接，人脸+语音</td>
+<td>视听语音分离，唇读，语音增强</td>
+<td>Creative Commons</td>
+</tr>
+<tr>
+<td><strong>VoxCeleb 1/2</strong></td>
+<td>多语</td>
+<td>7,000+ IDs</td>
+<td>明星采访视频提取</td>
+<td>说话人识别 (SRE)，声纹验证</td>
+<td>Creative Commons</td>
+</tr>
+<tr>
+<td><strong>LRS2 / LRS3</strong></td>
+<td>英文</td>
+<td>224h / 433h</td>
+<td>BBC 视频 / TED 演讲</td>
+<td>视听语音识别 (AV-ASR)，唇读</td>
+<td>Restricted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1112-understanding-sed-asc">11.1.2 音频理解、事件与场景 (Understanding / SED / ASC)</h3>
+<p>| 数据集 | 标注粒度 | 类别数 | 核心特点 | 适用任务 | Rule-of-Thumb |</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>标注粒度</th>
+<th>类别数</th>
+<th>核心特点</th>
+<th>适用任务</th>
+<th>Rule-of-Thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AudioSet</strong></td>
+<td>弱标签 (片段级)</td>
+<td>527</td>
+<td>2M+ 片段，音频界的 ImageNet</td>
+<td>预训练 (PANNs)，通用音频分类</td>
+<td>标签有噪声，训练需抗噪策略</td>
+</tr>
+<tr>
+<td><strong>NonSpeech7k</strong></td>
+<td>强标签</td>
+<td>7</td>
+<td>专注于非语音关键事件</td>
+<td>关键声事件检测，小样本测试</td>
+<td>适合作为 OOD 测试集</td>
+</tr>
+<tr>
+<td><strong>ESC-50</strong></td>
+<td>类别标签</td>
+<td>50</td>
+<td>环境音，类别平衡，样本少</td>
+<td>Few-shot Learning，教学演示</td>
+<td>很容易刷爆，不适合大规模评估</td>
+</tr>
+<tr>
+<td><strong>FSD50K</strong></td>
+<td>弱标签</td>
+<td>200</td>
+<td>Freesound 来源，开放版权</td>
+<td>音效分类，标签传播</td>
+<td>适合做音效生成的数据源</td>
+</tr>
+<tr>
+<td><strong>TUT2017/2018</strong></td>
+<td>场景标签</td>
+<td>15+</td>
+<td>城市声景 (City Environments)</td>
+<td>声学场景分类 (ASC)</td>
+<td>注意录音设备差异带来的偏差</td>
+</tr>
+<tr>
+<td><strong>CochlScene</strong></td>
+<td>场景+事件</td>
+<td>13</td>
+<td>众包采集，更贴近生活</td>
+<td>场景感知，上下文理解</td>
+<td>适合测试模型在非专业录音下的表现</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1113-caption-aqa-instruction">11.1.3 音频问答、描述与指令 (Caption / AQA / Instruction)</h3>
+<p>| 数据集 | 输入  输出 | 规模 | 核心特点 | 评价指标 |</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>输入  输出</th>
+<th>规模</th>
+<th>核心特点</th>
+<th>评价指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clotho</strong></td>
+<td>Audio  Text</td>
+<td>5k Clips</td>
+<td>众包描述，每个音频 5 句不同 Caption</td>
+<td>SPICE, CIDEr</td>
+</tr>
+<tr>
+<td><strong>AudioCaps</strong></td>
+<td>Audio  Text</td>
+<td>50k Clips</td>
+<td>基于 AudioSet，Youtube 视频描述</td>
+<td>SPICE, CIDEr</td>
+</tr>
+<tr>
+<td><strong>ClothoAQA</strong></td>
+<td>Audio+Q  A</td>
+<td>2k Clips</td>
+<td>只有"是/否"或简短回答</td>
+<td>Accuracy</td>
+</tr>
+<tr>
+<td><strong>Dynamic-SUPERB</strong></td>
+<td>Instruction  Res</td>
+<td>55 Tasks</td>
+<td>包含判别式和生成式指令任务</td>
+<td>Mixed Metrics</td>
+</tr>
+<tr>
+<td><strong>MMAU</strong></td>
+<td>Multimodal  Text</td>
+<td>Large</td>
+<td>包含逻辑推理、数学、常识的音频测试</td>
+<td>LLM-as-judge</td>
+</tr>
+<tr>
+<td><strong>OpenAudioBench</strong></td>
+<td>Multiple</td>
+<td>Composite</td>
+<td>聚合多个开源任务的统一评测</td>
+<td>Aggregated Score</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1114-tts-generation-tts-music">11.1.4 生成、TTS 与音乐 (Generation / TTS / Music)</h3>
+<p>| 数据集 | 采样率 | 核心特点 | 适用任务 | 注意事项 |</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>采样率</th>
+<th>核心特点</th>
+<th>适用任务</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LibriTTS</strong></td>
+<td>24kHz</td>
+<td>清洗过的 LibriSpeech，切分更准</td>
+<td>英文 TTS 基座训练</td>
+<td>必须要用 LibriTTS-R (Restored) 版</td>
+</tr>
+<tr>
+<td><strong>VCTK</strong></td>
+<td>48kHz</td>
+<td>109 个英语口音说话人</td>
+<td>多说话人 TTS，音色克隆</td>
+<td>部分说话人数据量极少</td>
+</tr>
+<tr>
+<td><strong>Seed-TTS-Eval</strong></td>
+<td>-</td>
+<td>包含客观/主观维度的评测集</td>
+<td>生成式 TTS 综合能力评估</td>
+<td>关注 Prosody 和 Speaker Similarity</td>
+</tr>
+<tr>
+<td><strong>VocalSound</strong></td>
+<td>44.1kHz</td>
+<td>包含笑声、哭声、叹气等非语言人声</td>
+<td>情感语音合成，副语言建模</td>
+<td>类别极其不平衡</td>
+</tr>
+<tr>
+<td><strong>GTZAN</strong></td>
+<td>22kHz</td>
+<td>10 种流派，音乐分类的 MNIST</td>
+<td>音乐流派分类 (Genre)</td>
+<td>数据集太老，仅作入门参考</td>
+</tr>
+<tr>
+<td><strong>MusicCaps</strong></td>
+<td>44.1kHz</td>
+<td>音乐片段 + 专家级详细描述</td>
+<td>文本生成音乐 (T2M) 评测</td>
+<td>描述质量极高，适合做 Eval</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="112-metrics-dictionary">11.2 指标详解与选择指南 (Metrics Dictionary)</h2>
+<h3 id="1121-understanding">11.2.1 理解类 (Understanding)</h3>
+<ul>
+<li><strong>WER (Word Error Rate) / CER (Character Error Rate)</strong></li>
+<li><em>定义</em>: 编辑距离 (Levenshtein Distance) / 参考长度。</li>
+<li><em>公式</em>:  (S=替换, D=删除, I=插入)。</li>
+<li>
+<p><em>Rule-of-Thumb</em>: 英文用 WER，中文/日文用 CER。注意 Text Normalization（如 "10" vs "ten"）对分数的巨大影响。</p>
+</li>
+<li>
+<p><strong>mAP (mean Average Precision)</strong></p>
+</li>
+<li><em>定义</em>: PR 曲线下面积 (AUC) 的平均值。</li>
+<li><em>适用</em>: 多标签分类 (AudioSet)。</li>
+<li>
+<p><em>Rule-of-Thumb</em>: 关注 <strong>mAP@k</strong> (前 k 个预测)，因为音频中往往包含很多未标注的背景音。</p>
+</li>
+<li>
+<p><strong>DER (Diarization Error Rate)</strong></p>
+</li>
+<li><em>定义</em>: 说话人分割错误率。包含漏检 (Miss)、误检 (False Alarm) 和说话人混淆 (Speaker Error)。</li>
+<li><em>注意</em>: 很多时候 Collar（容差时间窗，如 0.25s）的设置决定了分数的高低。</li>
+</ul>
+<h3 id="1122-generation">11.2.2 生成类 (Generation)</h3>
+<ul>
+<li><strong>FAD (Fréchet Audio Distance)</strong></li>
+<li><em>定义</em>: 计算生成音频特征分布与真实音频特征分布的距离。类似图像的 FID。</li>
+<li><em>核心</em>: <strong>越低越好</strong>。</li>
+<li>
+<p><em>陷阱</em>: FAD 极度依赖 Embedding 模型（常用 VGGish 或 CLAP）和 Reference Set（基准集）。<strong>必须注明使用的 Reference Set 是什么（如 FSD50K-test）</strong>。</p>
+</li>
+<li>
+<p><strong>KLD (Kullback–Leibler Divergence)</strong></p>
+</li>
+<li><em>定义</em>: 衡量生成音频的物理属性（如 Pitch, Energy）分布与真实分布的差异。</li>
+<li>
+<p><em>适用</em>: 语音合成的韵律评估。</p>
+</li>
+<li>
+<p><strong>CLAP Score / SIM</strong></p>
+</li>
+<li><em>定义</em>: 文本-音频对齐度。计算 Text Embedding 和 Generated Audio Embedding 的余弦相似度。</li>
+<li><em>适用</em>: Text-to-Audio / Text-to-Music。</li>
+</ul>
+<h3 id="1123-subjective">11.2.3 主观类 (Subjective)</h3>
+<ul>
+<li><strong>MOS (Mean Opinion Score)</strong>: 1-5 分绝对打分。需要至少 15-20 人/样本。</li>
+<li><strong>CMOS (Comparative MOS)</strong>: A/B 测试。让用户选 A 好还是 B 好 (-3 到 +3)。比 MOS 更灵敏，适合比较两个相近的模型。</li>
+<li><strong>MUSHRA</strong>: 带参考和锚点（Anchor）的高级盲测，用于高保真音频编解码评测。</li>
+</ul>
+<hr />
+<h2 id="113-standard-dataset-card">11.3 数据集卡片模板 (Standard Dataset Card)</h2>
+<blockquote>
+<p><strong>操作指南</strong>：直接复制下方 Markdown，在发布新数据时填写。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="gh"># Dataset Card for [数据集名称]</span>
+
+<span class="gu">## 1. 基本信息 (Metadata)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Dataset Name**</span>: <span class="sb">`[例如: UrbanSound8K-Clean]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Version**</span>: <span class="sb">`[e.g., v1.0.0]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Language/Region**</span>: <span class="sb">`[e.g., English (US), Chinese (Mandarin)]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Task Category**</span>: <span class="sb">`[e.g., SED, ASR, TTS]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**License**</span>: <span class="sb">`[e.g., CC-BY-4.0]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Total Duration**</span>: <span class="sb">`[e.g., 8.5 hours]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Sample Rate**</span>: <span class="sb">`[e.g., 44.1kHz (original), provided as 16kHz]`</span>
+
+<span class="gu">## 2. 数据构成与划分 (Structure &amp; Splits)</span>
+| Split | Samples | Duration | Speakers/Classes | Description |
+
+| Split | Samples | Duration | Speakers/Classes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| <span class="sb">`train`</span> | 10,000 | 80h | 50 speakers | 主训练集 |
+| <span class="sb">`dev`</span> | 1,000 | 8h | 10 speakers | 验证集 (Seen speakers) |
+| <span class="sb">`test`</span> | 1,000 | 8h | 10 speakers | 测试集 (Unseen speakers) |
+
+<span class="gu">## 3. 标注详情 (Annotations)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Format**</span>: <span class="sb">`[e.g., JSONL, TextGrid]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Granularity**</span>: <span class="sb">`[e.g., Strong labels with timestamps / Weak labels]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Label Schema**</span>: <span class="sb">`[Link to class mapping file]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Annotation Process**</span>:
+<span class="w">  </span><span class="k">- [ ]</span> Automatic Transcribed
+<span class="w">  </span><span class="k">- [x]</span> Human Verified (Single annotator)
+<span class="w">  </span><span class="k">- [ ]</span> Human Verified (Double blind + Arbitration)
+
+<span class="gu">## 4. 采集与处理 (Collection &amp; Processing)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Source**</span>: <span class="sb">`[e.g., Youtube (Creative Commons filter)]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Recording Environment**</span>: <span class="sb">`[e.g., Street, Cafe, Home]`</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Preprocessing**</span>:
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>VAD applied: Yes/No
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>Noise removed: Yes/No
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>Loudness normalization: -23 LUFS
+
+<span class="gu">## 5. 局限性与伦理 (Limitations &amp; Ethics)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Bias**</span>: 数据中男性声音占比 80%。
+<span class="k">-</span><span class="w"> </span><span class="gs">**Privacy**</span>: 所有 PII (姓名、电话) 已通过自动检测+人工听测掩盖。
+<span class="k">-</span><span class="w"> </span><span class="gs">**Known Issues**</span>: 约 5% 的样本背景噪音极大约盖过人声。
+</code></pre></div>
+
+<hr />
+<h2 id="114-standard-benchmark-card">11.4 基准评测卡片模板 (Standard Benchmark Card)</h2>
+<blockquote>
+<p><strong>操作指南</strong>：用于定义一个 Leaderboard 或评测实验。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="gh"># Benchmark Card for [基准名称]</span>
+
+<span class="gu">## 1. 评测目标 (Objective)</span>
+评估模型在 <span class="sb">`[场景，如：强混响环境]`</span> 下的 <span class="sb">`[能力，如：指令跟随]`</span> 能力。
+
+<span class="gu">## 2. 协议定义 (Protocol)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Input Modality**</span>: Audio (WAV) + Text Instruction
+<span class="k">-</span><span class="w"> </span><span class="gs">**Output Modality**</span>: Text
+<span class="k">-</span><span class="w"> </span><span class="gs">**Shot Setting**</span>:
+<span class="w">  </span><span class="k">- [x]</span> Zero-shot (标准设置)
+<span class="w">  </span><span class="k">- [ ]</span> Few-shot (允许 5-shot，样本需来自 <span class="sb">`assets/few_shot_examples.json`</span>)
+<span class="k">-</span><span class="w"> </span><span class="gs">**Evaluation Set**</span>: <span class="sb">`manifest/test_benchmark_v2.jsonl`</span> (MD5: <span class="sb">`...`</span>)
+
+<span class="gu">## 3. 推理配置 (Inference Config)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Sampling Rate**</span>: 统一重采样至 16kHz
+<span class="k">-</span><span class="w"> </span><span class="gs">**Prompt Template**</span>:
+<span class="k">  &gt; </span><span class="ge">&quot;Listen to the audio. Question: {question} Answer:&quot;</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Decoding Strategy**</span>: Greedy search (Temperature=0) for reproducibility.
+
+<span class="gu">## 4. 评价指标 (Metrics)</span>
+| Metric | Implementation | Scope |
+
+| Metric | Implementation | Scope |
+| :--- | :--- | :--- |
+| <span class="gs">**Accuracy**</span> | Exact Match (case-insensitive) | Main Metric |
+| <span class="gs">**F1-Score**</span> | <span class="sb">`sklearn.metrics.f1_score`</span> (macro) | Analysis |
+| <span class="gs">**RTF**</span> | Real Time Factor on A100 | Efficiency |
+
+<span class="gu">## 5. 基线 (Baselines)</span>
+| Model | Accuracy | F1 | Notes |
+
+| Model | Accuracy | F1 | Notes |
+| :--- | :--- | :--- | :--- |
+| Qwen-Audio | 65.2% | 0.60 | Zero-shot |
+| SALMONN | 62.1% | 0.58 | - |
+</code></pre></div>
+
+<hr />
+<h2 id="115">11.5 工程规范：目录与文件结构</h2>
+<p>一个“干净”的音频项目目录结构是复现的关键。</p>
+<div class="codehilite"><pre><span></span><code>my_audio_project/
+├── assets/                  # 存放 prompt 模板、类别映射表 (class_map.json)
+├── data/                    # 【只读】原始数据挂载点 (通常是软链接)
+│   ├── aishell/
+│   └── audioset/
+├── manifest/                # 【核心】数据索引 (JSONL/CSV)
+│   ├── v1.0/
+│   │   ├── train.jsonl      # 格式: {&quot;wav&quot;: &quot;path&quot;, &quot;txt&quot;: &quot;...&quot;, &quot;dur&quot;: 5.2}
+│   │   └── test.jsonl
+│   └── processing_scripts/  # 生成 manifest 的脚本
+├── recipes/                 # 【核心】训练配方 (YAML + Shell)
+│   ├── asr_conformer/
+│   │   ├── config.yaml      # 模型超参、学习率
+│   │   └── run.sh           # 启动脚本
+│   └── tts_vits/
+├── checkpoints/             # 模型产出 (按 exp_id 隔离)
+│   └── exp_20231027_baseline/
+│       ├── tensorboard/
+│       ├── best_model.pt
+│       └── config_saved.yaml
+├── utils/                   # 通用工具
+│   ├── audio_io.py          # 统一音频读取 (Torchaudio/Librosa 封装)
+│   └── metric_calc.py       # 统一指标计算器
+└── README.md                # 项目入口文档
+</code></pre></div>
+
+<h3 id="jsonl-unified-io">推荐的 JSONL 格式 (Unified I/O)</h3>
+<p>不要用 CSV，CSV 在处理含逗号的文本时很麻烦。<strong>统一使用 JSONL</strong>。</p>
+<p><strong>ASR/TTS 任务:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;utt_001&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;audio_filepath&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/data/wavs/001.wav&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hello world&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;duration&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;speaker_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;spk_1&quot;</span><span class="p">}</span>
+</code></pre></div>
+
+<p><strong>多模态/理解任务:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;qa_001&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;audio&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/data/wavs/rain.wav&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;instruction&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;描述这段声音&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;answer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;这是大雨落在屋顶的声音。&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;captioning&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;dataset&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;clotho&quot;</span><span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="116-result-reporting">11.6 结果报告模板 (Result Reporting)</h2>
+<p>在汇报 Leaderboard 或实验结果时，请使用以下格式，体现专业性。</p>
+<p><strong>实验结论摘要</strong>:</p>
+<blockquote>
+<p>模型 A 在 <strong>[任务名]</strong> 上超越了 Baseline B，相对提升 <strong>+5.2%</strong>。但在 <strong>[困难子集，如低信噪比]</strong> 场景下性能下降显著 (-10%)。</p>
+</blockquote>
+<p><strong>详细数据表 (Markdown)</strong>:</p>
+<p>| Model | Size | ASR (WER ) | SED (mAP ) | AQA (Acc ) | Inference Time (RTF) |</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size</th>
+<th>ASR (WER )</th>
+<th>SED (mAP )</th>
+<th>AQA (Acc )</th>
+<th>Inference Time (RTF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ours-v1</strong></td>
+<td>1B</td>
+<td><strong>8.23</strong></td>
+<td>45.1</td>
+<td>72.5</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>1B</td>
+<td>9.10</td>
+<td><strong>46.0</strong></td>
+<td>68.0</td>
+<td><strong>0.04</strong></td>
+</tr>
+<tr>
+<td><em>Diff (%)</em></td>
+<td>-</td>
+<td><em>-9.5%</em></td>
+<td><em>-2.0%</em></td>
+<td><em>+6.6%</em></td>
+<td><em>+25%</em></td>
+</tr>
+</tbody>
+</table>
+<p><em>注： 表示越低越好， 表示越高越好。所有测试均在 NVIDIA A100 上完成。</em></p>
+<hr />
+<h2 id="117-exercises">11.7 练习题 (Exercises)</h2>
+<details>
+<summary><strong>习题 1 (基础)：数据集选型</strong></summary>
+<p><strong>场景</strong>：你需要训练一个用于“智能家居”的语音指令模型，要求不仅能识别人声指令（如“开灯”），还要能检测环境事件（如“婴儿哭声”、“玻璃破碎声”）。
+<strong>问题</strong>：你应该组合哪些数据集？</p>
+<p><strong>答案</strong>：
+建议组合：</p>
+<ol>
+<li><strong>语音指令</strong>：AISHELL (中文) 或 Speech Commands (英文) 用于指令词识别。</li>
+<li><strong>环境事件</strong>：AudioSet (筛选家居相关类别) 或 ESC-50 (家居子集) + FSD50K。</li>
+<li><strong>特殊人声</strong>：VocalSound (用于婴儿哭声、咳嗽等副语言现象)。</li>
+</ol>
+</details>
+<details>
+<summary><strong>习题 2 (进阶)：指标陷阱</strong></summary>
+<p><strong>场景</strong>：在 TTS 模型评测中，你的模型在 MOS 测试中得分很高（4.5），但在 Speaker Similarity (SIM) 指标上得分很低。
+<strong>问题</strong>：这说明模型出现了什么问题？应该如何改进？</p>
+<p><strong>答案</strong>：
+<strong>问题</strong>：说明模型生成的语音<strong>自然度/音质很好</strong>（听起来像真人的声音），但<strong>不像目标说话人</strong>（音色克隆失败）。
+<strong>改进</strong>：</p>
+<ol>
+<li>检查 Speaker Encoder 是否在大规模说话人数据（如 VoxCeleb）上预训练充分。</li>
+<li>增加微调阶段目标说话人的数据权重。</li>
+<li>检查是否发生了 Over-smoothing，导致音色特征丢失。</li>
+</ol>
+</details>
+<details>
+<summary><strong>习题 3 (工程)：数据泄露排查</strong></summary>
+<p><strong>场景</strong>：你的 ASR 模型在验证集上 WER 为 2%，但在实际测试集上 WER 高达 15%。你检查了数据划分代码，发现是用 <code>random_split</code> 随机划分的所有音频文件。
+<strong>问题</strong>：问题出在哪里？如何修复？</p>
+<p><strong>答案</strong>：
+<strong>问题</strong>：发生了<strong>说话人泄露 (Speaker Leakage)</strong>。同一个人的语音被切分成了多段，分别进入了训练集和验证集。模型记住了这个人的声纹特征，而不是学会了识别语音。
+<strong>修复</strong>：必须按 <code>Speaker ID</code> 进行划分。确保验证集和测试集中的说话人<strong>从未在训练集中出现过</strong> (Unseen Speakers)。</p>
+</details>
+<hr />
+<h2 id="118-gotchas">11.8 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>Duration 过滤的坑</strong>:
+* <em>现象</em>: 训练经常 OOM (Out of Memory) 或 Loss 变为 NaN。
+* <em>原因</em>: 数据集中混入了极长（如 1 小时）或极短（如 0.1 秒）的脏数据。
+* <em>对策</em>: 在生成 Manifest 阶段，强制过滤 <code>0.5s &lt; duration &lt; 30s</code> 的数据。</p>
+</li>
+<li>
+<p><strong>音频加载的归一化</strong>:
+* <em>现象</em>: 模型在不同库（Librosa vs Torchaudio）加载的数据上表现不一致。
+* <em>原因</em>: Librosa 默认加载为 float32 并归一化到 [-1, 1]，而某些 <code>wav_read</code> 实现可能返回 int16 [-32768, 32767]。
+* <em>对策</em>: 在 <code>audio_io.py</code> 中统一封装加载逻辑，强制转换为 float32 且归一化。</p>
+</li>
+<li>
+<p><strong>多声道陷阱</strong>:
+* <em>现象</em>: 输入 shape 不匹配报错。
+* <em>原因</em>: 很多公开数据集（如 AudioSet 部分数据）包含双声道或 5.1 声道音频。
+* <em>对策</em>: 训练前强制 <code>mean(axis=0)</code> 转为单声道，或者明确只取第一个通道。</p>
+</li>
+<li>
+<p><strong>评测集被污染</strong>:
+* <em>现象</em>: 预训练模型在 Zero-shot 评测上高得离谱。
+* <em>原因</em>: 现在的预训练数据量太大（如 WenetSpeech），如果不仔细去重，评测集（如 AISHELL-1 test）的数据很可能已经被包含在预训练语料中了。
+* <em>对策</em>: 使用 n-gram 查重或音频指纹技术，严格剔除训练数据中与评测集相似的样本。</p>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter10.html" class="nav-link prev">← 第 10 章：构建你自己的数据集与 Benchmark</a><a href="CLAUDE.html" class="nav-link next">Untitled →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
